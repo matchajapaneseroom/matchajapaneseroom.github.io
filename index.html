@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matcha Japanese Room — Online Japanese Lessons with Yuya</title>
+<meta name="description" content="1-on-1 online Japanese lessons with Yuya, a Registered Japanese Language Teacher from Uji, Kyoto. Your own lesson PDF after every lesson, with phrases recorded in his voice. Try a 25-minute lesson for $9.">
+<meta property="og:title" content="Matcha Japanese Room — Online Japanese Lessons with Yuya">
+<meta property="og:description" content="Lessons built around your life and goals, plus your own “Today's Lesson” PDF after every lesson. Try a 25-minute lesson for $9.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 92 C20 70 14 38 50 8 C86 38 80 70 50 92 Z' fill='%234f6b3a'/%3E%3Cpath d='M50 92 L50 18' stroke='%23fbf8f1' stroke-width='5' fill='none'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --matcha: #4f6b3a;
+    --matcha-deep: #2f4423;
+    --matcha-soft: #e7eddc;
+    --paper: #fbf8f1;
+    --ink: #2a2a26;
+    --muted: #6b6a62;
+    --accent: #b5562f;
+    --accent-deep: #96441f;
+    --line: #d9d4c4;
+    --gold: #d9c58a;
+    --serif: Georgia, "Times New Roman", "Hiragino Mincho ProN", "Yu Mincho", serif;
+    --sans: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", sans-serif;
+    --jp: "UD Digi Kyokasho NP", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body { background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.65; }
+  .jp { font-family: var(--jp); }
+  a { color: var(--matcha-deep); }
+  img, svg { display: block; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 22px; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: normal; color: var(--matcha-deep); line-height: 1.25; }
+  h2 { font-size: clamp(28px, 4.2vw, 38px); margin-bottom: 10px; }
+  h2 .jp { display: block; font-size: 15px; color: var(--matcha); letter-spacing: .06em; margin-top: 6px; }
+  h3 { font-size: 21px; margin-bottom: 6px; }
+  .eyebrow { font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 8px; }
+  .lead { font-size: 18px; max-width: 680px; }
+  section { padding: 76px 0; }
+  section + section { border-top: 1px solid var(--line); }
+
+  /* buttons */
+  .btn { display: inline-block; text-decoration: none; font-weight: 600; border-radius: 999px; padding: 14px 26px; font-size: 16px; line-height: 1.2; transition: background .15s, transform .15s; text-align: center; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-accent { background: var(--accent); color: #fff; }
+  .btn-accent:hover { background: var(--accent-deep); }
+  .btn-ghost { border: 1.5px solid currentColor; color: #f4f1e6; }
+  .btn-matcha { background: var(--matcha); color: #fff; }
+  .btn-matcha:hover { background: var(--matcha-deep); }
+  .btn-outline { border: 1.5px solid var(--matcha); color: var(--matcha-deep); background: #fff; }
+  .btn-outline:hover { background: var(--matcha-soft); }
+
+  /* header */
+  header.top { position: sticky; top: 0; z-index: 10; background: rgba(251,248,241,.94); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+  header.top .wrap { display: flex; align-items: center; gap: 22px; height: 62px; }
+  .brand { display: flex; align-items: center; gap: 9px; text-decoration: none; font-family: var(--serif); font-size: 20px; color: var(--matcha-deep); white-space: nowrap; }
+  .brand svg { width: 24px; height: 24px; }
+  nav.links { display: flex; gap: 20px; margin-left: auto; font-size: 15px; }
+  nav.links a { text-decoration: none; color: var(--ink); }
+  nav.links a:hover { color: var(--accent); }
+  header.top .btn { padding: 10px 18px; font-size: 14px; }
+  @media (max-width: 760px) { nav.links { display: none; } header.top .btn { margin-left: auto; } }
+  @media (max-width: 420px) { header.top .wrap { gap: 10px; padding: 0 14px; } .brand { font-size: 17px; gap: 7px; } .brand svg { width: 20px; height: 20px; } header.top .btn { padding: 9px 13px; font-size: 13px; } }
+
+  /* hero */
+  .hero { background: var(--matcha-deep); color: #f4f1e6; padding: 84px 0 76px; position: relative; overflow: hidden; border-top: none; }
+  .hero .eyebrow { color: var(--gold); }
+  .hero h1 { color: #fff; font-size: clamp(40px, 7vw, 64px); line-height: 1.08; margin-bottom: 14px; }
+  .hero .hello { font-size: 21px; color: #dfe6cf; margin-bottom: 18px; }
+  .hero .lead { color: #e9e6da; }
+  .hero .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .hero .small { font-size: 14px; color: #c9cfb8; margin-top: 14px; }
+  .hero .leaf { position: absolute; right: max(4vw, calc(50% - 500px)); top: 50%; transform: translateY(-50%) rotate(14deg); width: 260px; opacity: .22; }
+  @media (max-width: 760px) { .hero .leaf { width: 170px; right: -40px; top: 26%; opacity: .14; } }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; padding: 34px 0; }
+  .stat { border-top: 3px solid var(--matcha); padding-top: 10px; }
+  .stat b { display: block; font-family: var(--serif); font-weight: normal; font-size: 32px; color: var(--matcha-deep); line-height: 1.1; }
+  .stat span { font-size: 14px; color: var(--muted); }
+  @media (max-width: 760px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; }
+  @media (max-width: 760px) { .cols { grid-template-columns: 1fr; gap: 34px; } }
+  ul.dots { list-style: none; }
+  ul.dots li { padding-left: 22px; position: relative; margin-bottom: 9px; }
+  ul.dots li::before { content: ""; position: absolute; left: 2px; top: 10px; width: 8px; height: 8px; border-radius: 50%; background: var(--matcha); }
+  ul.goals { list-style: none; }
+  ul.goals li { background: var(--matcha-soft); border-radius: 8px; padding: 10px 14px; margin-bottom: 8px; }
+  ul.goals li .jp { display: block; color: var(--matcha); font-size: 14px; }
+  .story { background: #fff; border-left: 4px solid var(--accent); padding: 22px 26px; margin-top: 30px; border-radius: 0 8px 8px 0; }
+  .story p + p { margin-top: 10px; }
+  .story .quote { font-family: var(--serif); font-size: 21px; color: var(--matcha-deep); }
+
+  /* how it works */
+  .cycle { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin: 30px 0 8px; counter-reset: c; }
+  .step { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 16px 14px; font-size: 15px; text-align: center; }
+  .step .n { display: inline-block; width: 28px; height: 28px; line-height: 28px; border-radius: 50%; background: var(--matcha); color: #fff; font-size: 14px; margin-bottom: 6px; }
+  .step b { display: block; color: var(--matcha-deep); }
+  .loopnote { font-size: 14px; color: var(--muted); text-align: right; }
+  @media (max-width: 760px) { .cycle { grid-template-columns: 1fr; } .step { text-align: left; display: grid; grid-template-columns: 38px 1fr; align-items: start; } .step .n { margin: 0; } .loopnote { text-align: left; } }
+
+  .feature { background: var(--matcha-soft); border-radius: 14px; padding: 30px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 30px; margin-top: 34px; align-items: center; }
+  @media (max-width: 760px) { .feature { grid-template-columns: 1fr; padding: 24px 20px; } }
+  .doc-mock { background: #fff; border-radius: 8px; padding: 18px 20px; font-size: 15px; box-shadow: 0 4px 16px rgba(0,0,0,.08); border-top: 5px solid var(--matcha); }
+  .doc-mock .t { font-family: var(--serif); color: var(--matcha-deep); font-size: 19px; border-bottom: 1px solid var(--line); padding-bottom: 6px; margin-bottom: 8px; }
+  .doc-mock .row { display: flex; gap: 12px; margin-bottom: 5px; }
+  .doc-mock .k { color: var(--accent); font-weight: 600; min-width: 18px; font-family: var(--jp); }
+  .doc-mock .cando { margin-top: 10px; background: var(--matcha-soft); border-radius: 6px; padding: 8px 10px; font-size: 13.5px; color: var(--matcha-deep); }
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 22px 24px; }
+  @media (max-width: 760px) { .cards { grid-template-columns: 1fr; } }
+
+  .timeline { display: flex; border-radius: 10px; overflow: hidden; margin: 22px 0 14px; min-height: 64px; }
+  .seg { display: flex; flex-direction: column; justify-content: center; padding: 6px 10px; color: #fff; font-size: 13px; line-height: 1.25; }
+  .seg b { font-size: 17px; }
+  .seg:nth-child(1) { flex: 5; background: #8aa36f; }
+  .seg:nth-child(2) { flex: 10; background: #6f8a55; }
+  .seg:nth-child(3) { flex: 20; background: var(--matcha); }
+  .seg:nth-child(4) { flex: 10; background: var(--matcha-deep); }
+  .seg:nth-child(5) { flex: 5; background: var(--accent); }
+  .flowtext { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; font-size: 14.5px; }
+  .flowtext b { display: block; color: var(--matcha-deep); }
+  @media (max-width: 760px) { .seg { font-size: 0; padding: 6px; } .seg b { font-size: 15px; } .flowtext { grid-template-columns: 1fr; } }
+
+  /* recipe */
+  .ingredients { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 26px; }
+  .ing { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; font-size: 15px; }
+  .ing b { display: flex; align-items: center; gap: 10px; color: var(--matcha-deep); font-size: 17px; margin-bottom: 4px; }
+  .ing .ic { flex: none; width: 26px; height: 26px; line-height: 26px; text-align: center; border-radius: 50%; background: var(--matcha); color: #fff; font-size: 13px; }
+  .ing.you { background: #fff6ee; border-color: #ecc9b3; }
+  .ing.you .ic { background: var(--accent); }
+  .ing.jf { background: var(--matcha-soft); border-color: #c9d6b6; }
+  @media (max-width: 860px) { .ingredients { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .ingredients { grid-template-columns: 1fr; } }
+
+  .cmp { display: grid; grid-template-columns: 1fr 40px 1fr; margin-top: 22px; align-items: stretch; }
+  .vs { display: flex; align-items: center; justify-content: center; color: var(--matcha); font-size: 26px; }
+  .cbox { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; }
+  .cbox.tb { background: #f3f1ea; }
+  .cbox.me { background: var(--matcha-soft); border-color: #b9c9a3; }
+  .cbox em { display: block; font-style: normal; font-weight: 600; font-size: 14px; color: var(--muted); margin-bottom: 6px; }
+  .cbox.me em { color: var(--matcha-deep); }
+  .cbox .ja { display: block; font-family: var(--jp); font-size: 18px; line-height: 2; color: var(--matcha-deep); }
+  .cbox.tb .ja { color: var(--muted); }
+  .cbox rt { font-size: 10px; }
+  .cbox .en { display: block; font-size: 14px; color: var(--muted); line-height: 1.35; margin-bottom: 8px; }
+  .cbox small { display: block; font-size: 13px; font-weight: 600; color: var(--accent); margin-top: 6px; }
+  .cbox .note { font-size: 14.5px; margin-top: 6px; }
+  @media (max-width: 760px) { .cmp { grid-template-columns: 1fr; } .vs { transform: rotate(90deg); height: 40px; } }
+  .speeds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 18px; }
+  .sp { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; font-size: 14.5px; }
+  .sp b { display: block; font-size: 16px; }
+  .sp.slow { background: #faf4e1; border-color: #e8d9a8; border-left: 4px solid #c9a646; } .sp.slow b { color: #8f6f16; }
+  .sp.normal { background: var(--matcha-soft); border-color: #b9c9a3; border-left: 4px solid var(--matcha); } .sp.normal b { color: var(--matcha-deep); }
+  .sp.native { background: #fbefe8; border-color: #ecc9b3; border-left: 4px solid var(--accent); } .sp.native b { color: var(--accent); }
+  @media (max-width: 760px) { .speeds { grid-template-columns: 1fr; } }
+
+  .jlpt { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 24px; }
+  .jstep { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; font-size: 15px; }
+  .jstep .n { display: inline-block; width: 28px; height: 28px; line-height: 28px; text-align: center; border-radius: 50%; background: var(--accent); color: #fff; font-size: 14px; }
+  .jstep b { display: block; color: var(--matcha-deep); font-size: 17px; margin: 6px 0 2px; }
+  .bars div { display: grid; grid-template-columns: 84px 1fr; align-items: center; gap: 8px; margin-top: 5px; font-size: 13px; }
+  .bars i { display: block; height: 9px; background: var(--matcha); border-radius: 4px; }
+  .bars i.weak { background: var(--accent); }
+  .exnote { font-size: 12px; color: var(--muted); text-align: right; margin-top: 4px; }
+  @media (max-width: 860px) { .jlpt { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .jlpt { grid-template-columns: 1fr; } }
+
+  .meet { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 24px; }
+  .meet div { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; font-size: 15px; }
+  .meet b { display: block; color: var(--matcha-deep); font-size: 17px; }
+  @media (max-width: 860px) { .meet { grid-template-columns: 1fr 1fr; } }
+
+  /* plans */
+  #plans { background: #fff; }
+  .trialbox { background: var(--matcha-deep); color: #f1eee2; border-radius: 16px; padding: 30px 34px; margin-top: 30px; display: grid; grid-template-columns: 1fr auto; gap: 26px; align-items: center; }
+  .trialbox h3 { color: #fff; font-size: 26px; }
+  .trialbox p { color: #e6e2d4; }
+  .trialbox ol { list-style: none; margin-top: 12px; font-size: 15px; color: #e6e2d4; }
+  .trialbox ol li { display: grid; grid-template-columns: 64px 1fr; padding: 3px 0; }
+  .trialbox ol li span { color: var(--gold); font-weight: 600; }
+  .trialbox .price { font-family: var(--serif); font-size: 56px; color: #fff; line-height: 1; text-align: center; }
+  .trialbox .price small { display: block; font-family: var(--sans); font-size: 13px; color: var(--gold); letter-spacing: .1em; text-transform: uppercase; margin: 8px 0 16px; }
+  .trialbox .price .btn { font-family: var(--sans); font-size: 16px; }
+  @media (max-width: 760px) { .trialbox { grid-template-columns: 1fr; padding: 26px 22px; } .trialbox .price { text-align: left; } }
+
+  .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 40px; align-items: stretch; }
+  .plan { border: 1px solid var(--line); border-radius: 14px; padding: 28px 24px 24px; position: relative; display: flex; flex-direction: column; background: var(--paper); }
+  .plan.best { border: 2px solid var(--matcha); background: var(--matcha-soft); }
+  .plan .tag { position: absolute; top: -13px; left: 24px; background: var(--accent); color: #fff; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; border-radius: 4px; padding: 3px 10px; }
+  .plan h3 { font-size: 22px; }
+  .plan .total { font-family: var(--serif); font-size: 44px; color: var(--matcha-deep); line-height: 1.1; margin-top: 4px; }
+  .plan .total small { font-family: var(--sans); font-size: 16px; color: var(--muted); }
+  .plan .sub { font-size: 14.5px; color: var(--muted); margin-bottom: 14px; min-height: 2.6em; }
+  .plan ul { margin-bottom: 22px; font-size: 15px; flex: 1; }
+  .plan .btn { width: 100%; }
+  @media (max-width: 860px) { .plans { grid-template-columns: 1fr; } .plan .sub { min-height: 0; } }
+  .plannote { font-size: 14.5px; color: var(--muted); text-align: center; margin-top: 18px; }
+
+  .howto ol { list-style: none; counter-reset: h; }
+  .howto li { counter-increment: h; position: relative; padding: 0 0 14px 42px; }
+  .howto li::before { content: counter(h); position: absolute; left: 0; top: 1px; width: 28px; height: 28px; line-height: 28px; text-align: center; border-radius: 50%; background: var(--accent); color: #fff; font-size: 14px; }
+  .howto li b { color: var(--matcha-deep); }
+
+  details { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; margin-bottom: 10px; }
+  details summary { cursor: pointer; font-weight: 600; color: var(--matcha-deep); }
+  details p { margin-top: 8px; font-size: 15.5px; }
+
+  /* follow */
+  .sns { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 22px; }
+  .sn { display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; text-decoration: none; color: var(--ink); font-size: 15px; }
+  .sn:hover { border-color: var(--matcha); }
+  .sn svg { width: 24px; height: 24px; flex: none; }
+  .sn b { display: block; color: var(--matcha-deep); }
+  .sn span { display: block; font-size: 12.5px; color: var(--muted); word-break: break-all; }
+  @media (max-width: 860px) { .sns { grid-template-columns: 1fr 1fr; } }
+
+  .closing { background: var(--matcha-deep); color: #f1eee2; text-align: center; border-top: none; }
+  .closing h2 { color: #fff; }
+  .closing p { color: #e6e2d4; max-width: 640px; margin: 0 auto 28px; }
+  .closing .sign { font-family: var(--serif); font-size: 22px; color: #fff; margin-bottom: 26px; }
+  .closing .sign .jp { color: var(--gold); font-size: 18px; margin-left: 6px; }
+
+  footer { padding: 28px 0 40px; font-size: 14px; color: var(--muted); }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: space-between; }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 92 C20 70 14 38 50 8 C86 38 80 70 50 92 Z" fill="#4f6b3a"/><path d="M50 92 L50 18" stroke="#fbf8f1" stroke-width="5" fill="none"/></svg>Matcha Japanese Room</a>
+    <nav class="links">
+      <a href="#about">About</a>
+      <a href="#how">How it works</a>
+      <a href="#plans">Plans</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-accent" href="https://tidycal.com/matchajapaneseroom/trial">Book a $9 trial</a>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <svg class="leaf" viewBox="0 0 100 100" aria-hidden="true">
+    <path d="M50 92 C20 70 14 38 50 8 C86 38 80 70 50 92 Z" fill="#a9c08c"/>
+    <path d="M50 92 L50 18" stroke="#2f4423" stroke-width="2.5" fill="none"/>
+    <path d="M50 40 L34 30 M50 55 L32 46 M50 70 L36 63 M50 40 L66 30 M50 55 L68 46 M50 70 L64 63" stroke="#2f4423" stroke-width="1.6" fill="none"/>
+  </svg>
+  <div class="wrap">
+    <div class="eyebrow">Online Japanese Lessons · 1-on-1</div>
+    <h1>Learn Japanese<br>with Yuya</h1>
+    <div class="hello jp">こんにちは、祐也です。</div>
+    <p class="lead">I grew up in Uji, Kyoto — a small town famous for its green tea. I help people of every level speak Japanese for the life they actually want: travel, friendship, family, work, and exams.</p>
+    <div class="ctas">
+      <a class="btn btn-accent" href="https://tidycal.com/matchajapaneseroom/trial">Book a 25-min trial — $9</a>
+      <a class="btn btn-ghost" href="#plans">See monthly plans</a>
+    </div>
+    <p class="small">Only 3 trial spots each month · Lessons on Google Meet</p>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><b>500+</b><span>students taught</span></div>
+    <div class="stat"><b>10,000+</b><span>hours of lessons</span></div>
+    <div class="stat"><b>Since 2022</b><span>teaching since May 2022</span></div>
+    <div class="stat"><b>47 / 47</b><span>Japanese prefectures visited</span></div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <div class="eyebrow">About me</div>
+        <h2>Hi, I'm Yuya <span class="jp">自己紹介</span></h2>
+        <ul class="dots">
+          <li>From Uji, Kyoto — the tea town</li>
+          <li><b>Registered Japanese Language Teacher</b> <span class="jp">（登録日本語教員）</span> — Japan's national qualification, which also allows me to teach at Japanese language schools</li>
+          <li>Students from complete beginners to proficient speakers</li>
+          <li>Lived in Los Angeles for several months</li>
+          <li>Visited all 47 prefectures of Japan and 17 countries</li>
+          <li>Former systems engineer and real-estate salesperson; founded my own company</li>
+        </ul>
+      </div>
+      <div>
+        <div class="eyebrow">Your goals</div>
+        <h2>What do you want to do in Japanese?</h2>
+        <ul class="goals">
+          <li>Talk with people when you travel in Japan<span class="jp">旅行で日本人と話したい</span></li>
+          <li>Make Japanese friends<span class="jp">日本人の友達がほしい</span></li>
+          <li>Get closer to your partner's family<span class="jp">パートナーの家族と仲良くなりたい</span></li>
+          <li>Speak with confidence at work<span class="jp">ビジネスで自信を持って話したい</span></li>
+          <li>Prepare for the JLPT and other tests<span class="jp">JLPT などのテスト対策</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="story">
+      <h3>Why I teach</h3>
+      <p>When I lived in Los Angeles, I went to a language exchange party. I joined a group of four — and I could hardly say a word. The other four people talked and laughed together, and I just stood there.</p>
+      <p>I still remember how frustrating that felt.</p>
+      <p class="quote">I don't want you to have that same experience. That's why I want to support your Japanese.</p>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="eyebrow">How it works</div>
+    <h2>More than 50 minutes a week <span class="jp">レッスンの外でも伸びる</span></h2>
+    <p class="lead">Real progress happens between lessons. I don't just teach for 50 minutes — I show you <b>what to study on your own, and how</b>, so learning becomes a habit.</p>
+
+    <div class="cycle">
+      <div class="step"><span class="n">1</span><div><b>Trial lesson</b>Your goals and level</div></div>
+      <div class="step"><span class="n">2</span><div><b>Short form</b>Tell me about you and what you need</div></div>
+      <div class="step"><span class="n">3</span><div><b>Lessons</b>Built around your goals</div></div>
+      <div class="step"><span class="n">4</span><div><b>Self-study</b>With your personal lesson PDF</div></div>
+      <div class="step"><span class="n">5</span><div><b>Monthly review</b>Feedback and next month's goal</div></div>
+    </div>
+    <div class="loopnote">↺ Steps 3–5 repeat every month</div>
+
+    <div class="feature">
+      <div>
+        <h3>After every lesson: your own “Today's Lesson” PDF</h3>
+        <ul class="dots">
+          <li>What you studied today, explained simply</li>
+          <li>Practice made for <b>your</b> level and <b>your</b> situations</li>
+          <li>Useful phrases recorded in my own voice — slow, normal and natural speed — with pitch-accent guides</li>
+          <li>A separate answer key so you can check yourself</li>
+          <li>The amount fits the time you can study each day</li>
+        </ul>
+      </div>
+      <div class="doc-mock">
+        <div class="t">Today's Lesson</div>
+        <div class="row"><span class="k">一</span><span>What You Studied Today</span></div>
+        <div class="row"><span class="k">二</span><span>Areas for Improvement</span></div>
+        <div class="row"><span class="k">三</span><span>What You Accomplished Today</span></div>
+        <div class="row"><span class="k">四</span><span>Homework</span></div>
+        <div class="row"><span class="k">五</span><span>Level-Up Quizzes</span></div>
+        <div class="row"><span class="k">六</span><span>Phrases with my voice ▶</span></div>
+        <div class="cando">Can-do goal: “I can order food at a sushi restaurant in Tokyo using 〜てください.”</div>
+      </div>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <h3>A plan that changes with you</h3>
+        <p>Every month, I ask how the month went and what you want to achieve next. Then I build next month's lessons around that goal.</p>
+      </div>
+      <div class="card">
+        <h3>Easy to read on your phone</h3>
+        <p>Your PDF is made to be read anywhere — on the train, at lunch, before bed. Tap a phrase to hear my voice.</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:56px">A regular lesson (50 min) <span class="jp" style="font-size:15px;color:var(--matcha);margin-left:8px">レッスンの流れ</span></h3>
+    <div class="timeline">
+      <div class="seg"><b>5</b>Chat</div>
+      <div class="seg"><b>10</b>Review</div>
+      <div class="seg"><b>20</b>New grammar &amp; expressions</div>
+      <div class="seg"><b>10</b>Conversation</div>
+      <div class="seg"><b>5</b>Wrap-up</div>
+    </div>
+    <div class="flowtext">
+      <div><b>Warm-up chat</b>Talk about your week — using last lesson's phrases.</div>
+      <div><b>Review</b>Check your self-study and fix what was difficult.</div>
+      <div><b>New material</b>New sentence patterns and words for your goals.</div>
+      <div><b>Speak</b>Role-play real situations from your life with today's patterns.</div>
+      <div><b>Wrap-up</b>You tell me what you learned; we set your self-study.</div>
+    </div>
+  </div>
+</section>
+
+<section id="made">
+  <div class="wrap">
+    <div class="eyebrow">Made only for you</div>
+    <h2>How your “Today's Lesson” is made <span class="jp">あなただけのドキュメント</span></h2>
+    <p class="lead">No two students get the same document. I put these six things together to make one that fits <b>you</b>.</p>
+    <div class="ingredients">
+      <div class="ing you"><b><span class="ic">1</span>Your life and your goals</b>Where you live, your job, the people you want to talk to, and the situations where you want to use Japanese.</div>
+      <div class="ing jf"><b><span class="ic">2</span>JF Standard Can-do</b>Made by the Japan Foundation and used at Japanese language schools. Every lesson has a clear “I can …” goal.</div>
+      <div class="ing"><b><span class="ic">3</span>Textbook</b>Step-by-step grammar from the textbook you use, such as Genki — so nothing important is skipped.</div>
+      <div class="ing"><b><span class="ic">4</span>My knowledge</b>As a Registered Japanese Language Teacher, I know where learners get stuck — and how to fix it.</div>
+      <div class="ing"><b><span class="ic">5</span>My experience</b>500+ students, 10,000+ hours, and life all over Japan: real phrases people actually use.</div>
+      <div class="ing"><b><span class="ic">6</span>AI</b>Helps me make lots of practice for your level quickly. I choose the content and check everything myself.</div>
+    </div>
+
+    <h3 style="margin-top:56px">Phrases made for your life</h3>
+    <p>Example lesson topic: <b>Tomorrow's plans</b>　<span class="jp">Q. <ruby>明日<rt>あした</rt></ruby>は<ruby>何<rt>なに</rt></ruby>をするんですか？</span></p>
+    <div class="cmp">
+      <div class="cbox tb">
+        <em>For example, a textbook might say</em>
+        <span class="ja"><ruby>明日<rt>あした</rt></ruby>は<ruby>大学<rt>だいがく</rt></ruby>の<ruby>図書館<rt>としょかん</rt></ruby>で<ruby>勉強<rt>べんきょう</rt></ruby>します。</span><span class="en">Tomorrow I'll study at the university library.</span>
+        <span class="ja"><ruby>明日<rt>あした</rt></ruby>はアルバイトをします。</span><span class="en">Tomorrow I'll work at my part-time job.</span>
+        <p class="note">If you work at a company, you'll never say these. Phrases you don't use are hard to remember — and easy to forget.</p>
+      </div>
+      <div class="vs" aria-hidden="true">→</div>
+      <div class="cbox me">
+        <em>Your own document says</em>
+        <small>If you love games</small>
+        <span class="ja"><ruby>明日<rt>あした</rt></ruby>は<ruby>友<rt>とも</rt></ruby>だちとゲームをします。</span><span class="en">Tomorrow I'll play games with my friends.</span>
+        <small>If you love coffee and books</small>
+        <span class="ja"><ruby>明日<rt>あした</rt></ruby>はコーヒーを<ruby>飲<rt>の</rt></ruby>みながら<ruby>読書<rt>どくしょ</rt></ruby>をします。</span><span class="en">Tomorrow I'll read a book while drinking coffee.</span>
+        <p class="note">Phrases you use every day — so they're easy to remember.</p>
+      </div>
+    </div>
+    <p style="margin-top:22px"><b>Every phrase comes with 3 recordings of my voice:</b></p>
+    <div class="speeds">
+      <div class="sp slow"><b>▶ Slow</b>Check each sound clearly</div>
+      <div class="sp normal"><b>▶ Normal</b>Copy my accent and intonation for speaking practice</div>
+      <div class="sp native"><b>▶ Native</b>Natural speed for listening practice</div>
+    </div>
+  </div>
+</section>
+
+<section id="jlpt">
+  <div class="wrap">
+    <div class="eyebrow">JLPT preparation</div>
+    <h2>Train for the JLPT — with your own data <span class="jp">JLPT 対策</span></h2>
+    <p class="lead">Practice a lot, find your weak points, and fix them.</p>
+    <div class="jlpt">
+      <div class="jstep"><span class="n">1</span><b>Take many mock tests</b>Full mock tests in the JLPT format, so the real exam feels familiar.</div>
+      <div class="jstep"><span class="n">2</span><b>I score them</b>You get your score for each section.</div>
+      <div class="jstep"><span class="n">3</span><b>Strengths &amp; weaknesses</b>
+        <div class="bars">
+          <div><span>Vocabulary</span><i style="width:82%"></i></div>
+          <div><span>Grammar</span><i class="weak" style="width:48%"></i></div>
+          <div><span>Reading</span><i style="width:70%"></i></div>
+        </div>
+        <div class="exnote">(example)</div>
+      </div>
+      <div class="jstep"><span class="n">4</span><b>Your own quizzes</b>Practice made for your weak points — until they become strong points.</div>
+    </div>
+  </div>
+</section>
+
+<section id="beyond">
+  <div class="wrap">
+    <div class="eyebrow">Beyond the textbook</div>
+    <h2>A teacher you can actually meet <span class="jp">実際に会える先生</span></h2>
+    <p class="lead">Today you can study Japanese with AI. So what can a real Japanese person give you? I believe it is this: <b>someone you can ask — and meet — when you need help in Japan.</b> I have already met many of my students in Japan.</p>
+    <div class="meet">
+      <div><b>Food</b>Eat together and order in Japanese.</div>
+      <div><b>Sightseeing</b>Explore a city with a local.</div>
+      <div><b>Travel</b>Advice from someone who has been to all 47 prefectures.</div>
+      <div><b>When you're stuck</b>A person to ask when something goes wrong.</div>
+    </div>
+    <p style="margin-top:22px;max-width:760px">Our lessons can go beyond the language, too: work culture, everyday life, regional differences, and the real Japan behind the textbook.</p>
+  </div>
+</section>
+
+<section id="plans">
+  <div class="wrap">
+    <div class="eyebrow">Lessons &amp; prices</div>
+    <h2>Start with a trial, then go monthly <span class="jp">料金</span></h2>
+    <p class="lead">Book directly with me — no platform in between. All prices are in US dollars.</p>
+
+    <div class="trialbox" id="trial">
+      <div>
+        <h3>Trial lesson — 25 minutes</h3>
+        <p>Only <b>3 spots each month</b>. Meet me, check your level, and try a mini lesson. No preparation needed — if you like, think about one situation where you want to use Japanese.</p>
+        <ol>
+          <li><span>5 min</span>Get to know you and your goals</li>
+          <li><span>5 min</span>Friendly level check through conversation</li>
+          <li><span>12 min</span>A mini lesson — try my teaching style</li>
+          <li><span>3 min</span>Your learning plan and any questions</li>
+        </ol>
+      </div>
+      <div class="price">$9<small>One trial per person</small><a class="btn btn-accent" href="https://tidycal.com/matchajapaneseroom/trial">Book your trial</a></div>
+    </div>
+
+    <div class="plans">
+      <div class="plan">
+        <h3>Monthly Lessons</h3>
+        <div class="total">$150<small> / month</small></div>
+        <p class="sub">4 lessons a month</p>
+        <ul class="dots">
+          <li>4 × 50-min 1-on-1 lessons</li>
+          <li>Your own “Today's Lesson” PDF after every lesson</li>
+          <li>Phrases recorded in my voice — slow, normal, native</li>
+          <li>Answer key and a self-study plan</li>
+          <li>Monthly review and next month's goal</li>
+        </ul>
+        <a class="btn btn-outline" href="https://buy.stripe.com/aFaeVc0Wl2MT0Nq1Y98Zq00">Start Monthly Lessons</a>
+      </div>
+      <div class="plan best">
+        <span class="tag">Most support</span>
+        <h3>Lessons + Weekly Feedback</h3>
+        <div class="total">$180<small> / month</small></div>
+        <p class="sub">4 lessons a month + feedback every week</p>
+        <ul class="dots">
+          <li><b>Everything in Monthly Lessons</b></li>
+          <li>Send me your phrase practice every week</li>
+          <li>I check it and send you feedback</li>
+          <li>Keep practicing between lessons — with a teacher</li>
+        </ul>
+        <a class="btn btn-matcha" href="https://buy.stripe.com/cNi5kCdJ787d53G46h8Zq01">Start Lessons + Feedback</a>
+      </div>
+      <div class="plan">
+        <h3>Weekly Feedback</h3>
+        <div class="total">$50<small> / month</small></div>
+        <p class="sub">No lessons — feedback only</p>
+        <ul class="dots">
+          <li>Send me your phrase practice every week</li>
+          <li>I check it and send you feedback</li>
+          <li>Good for studying at your own pace</li>
+        </ul>
+        <a class="btn btn-outline" href="https://buy.stripe.com/28EbJ08oN9bh7bO8mx8Zq02">Start Weekly Feedback</a>
+      </div>
+    </div>
+    <p class="plannote">Billed monthly by card through Stripe. Cancel anytime — your plan stays active until the end of the month you paid for.<br>Already a member? <a href="https://billing.stripe.com/p/login/aFaeVc0Wl2MT0Nq1Y98Zq00">Manage your plan</a> (change card, see receipts, cancel).</p>
+
+    <div class="cols" style="margin-top:56px">
+      <div class="howto">
+        <h3>How to start</h3>
+        <ol>
+          <li><b>Book a trial</b> and choose a time — the booking page shows times in <b>your time zone</b>.</li>
+          <li>Meet me on <b>Google Meet</b>. The link is in your confirmation email.</li>
+          <li>If you'd like to continue, <b>choose a monthly plan</b> above and pay by card.</li>
+          <li>After paying, you'll go straight to the page to <b>book your lessons</b>. Use the same email address you paid with.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Cancellation &amp; changes</h3>
+        <ul class="dots">
+          <li>Cancel or reschedule a lesson <b>free of charge up to 8 hours</b> before it starts.</li>
+          <li>Cancellations within 8 hours, and missed lessons without notice, count as one lesson.</li>
+          <li>If you are late, the lesson still ends at the scheduled time.</li>
+          <li>If I need to cancel, you never lose a lesson — and if it's within 8 hours, <b>your next lesson is 10 minutes longer, free.</b></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="eyebrow">FAQ</div>
+    <h2>Questions <span class="jp">よくある質問</span></h2>
+    <details><summary>I'm a complete beginner. Is that OK?</summary><p>Yes! I teach students from complete beginners to proficient speakers. In the trial, we check your level together and decide where to start.</p></details>
+    <details><summary>What do I need for the lessons?</summary><p>A computer, tablet or phone with a camera and microphone, and an internet connection. Lessons are on Google Meet — the link comes in your booking email.</p></details>
+    <details><summary>Which textbook do you use?</summary><p>I follow the textbook you use, such as Genki, together with the JF Standard Can-do goals. If you don't have a textbook, that's fine — we'll decide together in the trial.</p></details>
+    <details><summary>Can I cancel my monthly plan?</summary><p>Yes, anytime. Use <a href="https://billing.stripe.com/p/login/aFaeVc0Wl2MT0Nq1Y98Zq00">Manage your plan</a> and enter the email you paid with. Your plan stays active until the end of the month you paid for, and you won't be charged again.</p></details>
+    <details><summary>I'm preparing for the JLPT. Can you help?</summary><p>Yes. You can take full mock tests in the JLPT format, and I score them, show your strengths and weaknesses, and make quizzes for your weak points.</p></details>
+  </div>
+</section>
+
+<section id="follow">
+  <div class="wrap">
+    <div class="eyebrow">Follow me</div>
+    <h2>Learn a little Japanese every day <span class="jp">SNS でも日本語を</span></h2>
+    <div class="sns">
+      <a class="sn" href="https://www.instagram.com/matchajapaneseroom/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#E4405F" d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.3-1.46.72-2.13 1.38A5.9 5.9 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.72 1.46 1.38 2.13.67.66 1.34 1.08 2.13 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.9 5.9 0 0 0 2.13-1.38 5.9 5.9 0 0 0 1.38-2.13c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.9 5.9 0 0 0-1.38-2.13A5.9 5.9 0 0 0 19.86.63C19.1.33 18.22.13 16.95.07 15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg><div><b>Instagram</b><span>@matchajapaneseroom</span></div></a>
+      <a class="sn" href="https://www.tiktok.com/@matchajapaneseroom"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#000" d="M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg><div><b>TikTok</b><span>@matchajapaneseroom</span></div></a>
+      <a class="sn" href="https://www.youtube.com/@MatchaJapaneseRoom"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FF0000" d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.87.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg><div><b>YouTube</b><span>@MatchaJapaneseRoom</span></div></a>
+      <a class="sn" href="https://www.facebook.com/share/17pEHyQqYL/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0866FF" d="M9.1 23.69v-7.98H6.63v-3.67H9.1v-1.58c0-4.09 1.85-5.98 5.86-5.98.4 0 .96.04 1.47.1.5.06.88.13 1.14.2v3.32a8.6 8.6 0 0 0-1.39-.05c-.7 0-1.26.1-1.67.31-.29.15-.52.36-.68.62-.26.42-.38 1-.38 1.75v1.3h3.92l-.67 3.67h-3.25v8.24C19.4 23.24 24 18.18 24 12.04 24 5.42 18.63.04 12 .04S0 5.42 0 12.04c0 5.63 3.87 10.35 9.1 11.65z"/></svg><div><b>Facebook</b><span>matchajapaneseroom</span></div></a>
+      <a class="sn" href="https://open.spotify.com/artist/2iP40dUgogwu2B8jOuD3Yy"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1DB954" d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.52 17.34c-.24.36-.66.48-1.02.24-2.82-1.74-6.36-2.1-10.56-1.14-.42.12-.78-.18-.9-.54-.12-.42.18-.78.54-.9 4.56-1.02 8.52-.6 11.64 1.32.42.18.48.66.3 1.02zm1.44-3.3c-.3.42-.84.6-1.26.3-3.24-1.98-8.16-2.58-11.94-1.38-.48.12-1.02-.12-1.14-.6-.12-.48.12-1.02.6-1.14C9.6 9.9 15 10.56 18.72 12.84c.36.18.54.78.24 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.3c-.6.18-1.2-.18-1.38-.72-.18-.6.18-1.2.72-1.38 4.26-1.26 11.28-1.02 15.72 1.62.54.3.72 1.02.42 1.56-.3.42-1.02.6-1.56.3z"/></svg><div><b>Spotify</b><span>Yuya</span></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap">
+    <h2>Let's grow your Japanese together</h2>
+    <p>Whatever your level and whatever your reason, I'll build lessons that fit you — and stay with you between lessons, too. I'm looking forward to meeting you.</p>
+    <div class="sign">Yuya<span class="jp">祐也</span></div>
+    <a class="btn btn-accent" href="https://tidycal.com/matchajapaneseroom/trial">Book a 25-min trial — $9</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Matcha Japanese Room</span>
+    <span><a href="legal.html">Legal notice（特定商取引法に基づく表記）</a> · <a href="https://billing.stripe.com/p/login/aFaeVc0Wl2MT0Nq1Y98Zq00">Manage your plan</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
