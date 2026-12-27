@@ -103,6 +103,9 @@
 
   .feature { background: var(--matcha-soft); border-radius: 14px; padding: 30px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 30px; margin-top: 34px; align-items: center; }
   @media (max-width: 760px) { .feature { grid-template-columns: 1fr; padding: 24px 20px; } }
+  .feature .sample { margin: 22px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+  .feature .sample .btn { padding: 11px 20px; font-size: 15px; }
+  .feature .sample small { color: var(--muted); font-size: 13.5px; line-height: 1.5; flex: 1 1 200px; }
   .doc-mock { background: #fff; border-radius: 8px; padding: 18px 20px; font-size: 15px; box-shadow: 0 4px 16px rgba(0,0,0,.08); border-top: 5px solid var(--matcha); }
   .doc-mock .t { font-family: var(--serif); color: var(--matcha-deep); font-size: 19px; border-bottom: 1px solid var(--line); padding-bottom: 6px; margin-bottom: 8px; }
   .doc-mock .row { display: flex; gap: 12px; margin-bottom: 5px; }
@@ -375,6 +378,7 @@
           <li>A separate answer key so you can check yourself</li>
           <li>The amount fits the time you can study each day</li>
         </ul>
+        <p class="sample"><a class="btn btn-outline" href="sample-lesson.pdf" target="_blank" rel="noopener">See a sample PDF ↗</a><small>A real example made for “Mia,” a sample student. Tap ▶ to hear my voice.</small></p>
       </div>
       <div class="doc-mock">
         <div class="t">Today's Lesson</div>
@@ -499,7 +503,7 @@
   <div class="wrap">
     <div class="eyebrow">What students say</div>
     <h2>From my students <span class="jp">生徒の声</span></h2>
-    <div class="rating"><b>4.9</b><span class="stars" aria-label="5 stars">★★★★★</span><span>from 124 student reviews on Preply</span></div>
+    <div class="rating"><b>4.9</b><span class="stars" aria-label="5 stars">★★★★★</span><span>from 124 student reviews</span></div>
     <div class="voices">
       <figure class="voice">
         <div class="stars" aria-label="5 out of 5">★★★★★</div>
@@ -527,7 +531,7 @@
         <figcaption class="who"><i aria-hidden="true">C</i><span><b>Chris</b>complete beginner · Nov 2026</span></figcaption>
       </figure>
     </div>
-    <p class="voicenote">Reviews written by my students on Preply, quoted as they wrote them (“…” marks a shortened part).</p>
+    <p class="voicenote">Reviews written by my students, quoted as they wrote them (“…” marks a shortened part).</p>
   </div>
 </section>
 
