@@ -173,6 +173,39 @@
   .meet b { display: block; color: var(--matcha-deep); font-size: 17px; }
   @media (max-width: 860px) { .meet { grid-template-columns: 1fr 1fr; } }
 
+  /* voices */
+  .rating { display: flex; align-items: baseline; gap: 12px; margin-top: 6px; }
+  .rating b { font-family: var(--serif); font-weight: normal; font-size: 40px; color: var(--matcha-deep); line-height: 1; }
+  .stars { color: #c9a646; letter-spacing: 2px; font-size: 18px; }
+  .rating span { font-size: 15px; color: var(--muted); }
+  .rating .stars { color: #c9a646; font-size: 18px; }
+  .voices { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; margin-top: 28px; }
+  .voice { grid-column: span 2; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 22px 22px 18px; display: flex; flex-direction: column; }
+  .voice:nth-child(4) { grid-column: 2 / span 2; }
+  .voice .stars { font-size: 15px; margin-bottom: 8px; }
+  .voice blockquote { font-size: 15.5px; flex: 1; }
+  .voice blockquote::before { content: "“"; font-family: var(--serif); font-size: 44px; line-height: 0; color: var(--matcha); vertical-align: -18px; margin-right: 2px; }
+  .voice .who { display: flex; align-items: center; gap: 10px; margin-top: 16px; font-size: 14px; color: var(--muted); }
+  .voice .who i { flex: none; width: 34px; height: 34px; line-height: 34px; border-radius: 50%; background: var(--matcha-soft); color: var(--matcha-deep); font-style: normal; font-family: var(--serif); font-size: 17px; text-align: center; }
+  .voice .who b { display: block; color: var(--ink); font-size: 15px; }
+  .voicenote { font-size: 13.5px; color: var(--muted); margin-top: 16px; }
+  @media (max-width: 860px) { .voices { grid-template-columns: 1fr 1fr; } .voice, .voice:nth-child(4) { grid-column: auto; } }
+  @media (max-width: 560px) { .voices { grid-template-columns: 1fr; } }
+
+  /* 3 months */
+  .months { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 28px; position: relative; }
+  .month { padding: 0 22px 0 0; }
+  .month:last-child { padding-right: 0; }
+  .month .bar { height: 6px; border-radius: 3px; margin-bottom: 16px; }
+  .month:nth-child(1) .bar { background: #8aa36f; }
+  .month:nth-child(2) .bar { background: var(--matcha); margin-left: -22px; border-radius: 0 3px 3px 0; }
+  .month:nth-child(3) .bar { background: var(--matcha-deep); margin-left: -22px; border-radius: 0 3px 3px 0; }
+  .month small { display: block; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+  .month h3 { margin: 2px 0 6px; }
+  .month p { font-size: 15.5px; }
+  .nocontract { margin-top: 24px; display: inline-block; background: var(--matcha-soft); color: var(--matcha-deep); border-radius: 18px; padding: 8px 18px; font-size: 15px; font-weight: 600; }
+  @media (max-width: 760px) { .months { grid-template-columns: 1fr; gap: 22px; } .month { padding: 0; } .month:nth-child(n) .bar { margin-left: 0; border-radius: 3px; width: calc(33.3% * var(--m)); } }
+
   /* plans */
   #plans { background: #fff; }
   .trialbox { background: var(--matcha-deep); color: #f1eee2; border-radius: 16px; padding: 30px 34px; margin-top: 30px; display: grid; grid-template-columns: 1fr auto; gap: 26px; align-items: center; }
@@ -242,6 +275,7 @@
     <nav class="links">
       <a href="#about">About</a>
       <a href="#how">How it works</a>
+      <a href="#voices">Reviews</a>
       <a href="#plans">Plans</a>
       <a href="#faq">FAQ</a>
     </nav>
@@ -458,6 +492,56 @@
       <div><b>When you're stuck</b>A person to ask when something goes wrong.</div>
     </div>
     <p style="margin-top:22px;max-width:760px">Our lessons can go beyond the language, too: work culture, everyday life, regional differences, and the real Japan behind the textbook.</p>
+  </div>
+</section>
+
+<section id="voices">
+  <div class="wrap">
+    <div class="eyebrow">What students say</div>
+    <h2>From my students <span class="jp">生徒の声</span></h2>
+    <div class="rating"><b>4.9</b><span class="stars" aria-label="5 stars">★★★★★</span><span>from 124 student reviews on Preply</span></div>
+    <div class="voices">
+      <figure class="voice">
+        <div class="stars" aria-label="5 out of 5">★★★★★</div>
+        <blockquote>My Japanese has improved exponentially since starting lessons with him, and my Japanese in-laws are still in disbelief on how much I can speak and understand now!</blockquote>
+        <figcaption class="who"><i aria-hidden="true">K</i><span><b>Kyle</b>Sep 2024</span></figcaption>
+      </figure>
+      <figure class="voice">
+        <div class="stars" aria-label="5 out of 5">★★★★★</div>
+        <blockquote>Yuya-san was excellent in helping to prepare me for my first trip to Japan… I have been so impressed with his teaching and my progress that I have continued my lessons with him.</blockquote>
+        <figcaption class="who"><i aria-hidden="true">L</i><span><b>Linda</b>studying for 1½ years · Oct 2025</span></figcaption>
+      </figure>
+      <figure class="voice">
+        <div class="stars" aria-label="5 out of 5">★★★★★</div>
+        <blockquote>Yuya-sensei’s lessons are packed with expressions you can actually use right away. His explanations are always clear, and each class leaves me with new phrases I’m excited to try in real life.</blockquote>
+        <figcaption class="who"><i aria-hidden="true">J</i><span><b>Jeongwon</b>Jul 2026</span></figcaption>
+      </figure>
+      <figure class="voice">
+        <div class="stars" aria-label="5 out of 5">★★★★★</div>
+        <blockquote>Patient and very prepared. Review sheets after every lesson are exceptional.</blockquote>
+        <figcaption class="who"><i aria-hidden="true">K</i><span><b>Kaine</b>Nov 2026</span></figcaption>
+      </figure>
+      <figure class="voice">
+        <div class="stars" aria-label="5 out of 5">★★★★★</div>
+        <blockquote>Very easy to follow along and well paced, as a complete beginner i felt supported</blockquote>
+        <figcaption class="who"><i aria-hidden="true">C</i><span><b>Chris</b>complete beginner · Nov 2026</span></figcaption>
+      </figure>
+    </div>
+    <p class="voicenote">Reviews written by my students on Preply, quoted as they wrote them (“…” marks a shortened part).</p>
+  </div>
+</section>
+
+<section id="months">
+  <div class="wrap">
+    <div class="eyebrow">What to expect</div>
+    <h2>Give it 3 months <span class="jp">まずは3ヵ月</span></h2>
+    <p class="lead">Language learning takes time. I recommend trying lessons for at least 3 months — about 12 lessons, and enough time to build a habit and feel the difference.</p>
+    <div class="months">
+      <div class="month" style="--m:1"><div class="bar"></div><small>Month 1</small><h3>Build your habit</h3><p>We set your goal, and you get used to studying with your own lesson PDF.</p></div>
+      <div class="month" style="--m:2"><div class="bar"></div><small>Month 2</small><h3>Start using it</h3><p>Phrases from your own life begin to come out more naturally.</p></div>
+      <div class="month" style="--m:3"><div class="bar"></div><small>Month 3</small><h3>Look back</h3><p>At your monthly review, we look at what you can do now that you couldn't before.</p></div>
+    </div>
+    <span class="nocontract">No contract — you can still cancel anytime.</span>
   </div>
 </section>
 
